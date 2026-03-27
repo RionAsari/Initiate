@@ -1,0 +1,11 @@
+{
+  "app_name": "Insightly",
+  "app_version": "0.1.0",
+  "chain_id": "insightly-1",
+  "rollup_id": "1",
+  "validator_moniker": "insightly-validator-1",
+  "keyring_backend": "test",
+  "output_format": "json",
+  "unsafe": false,
+  "trace": false
+}

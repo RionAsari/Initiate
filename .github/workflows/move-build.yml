@@ -1,0 +1,46 @@
+name: Build and Test Contracts
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'contracts/**'
+      - '.github/workflows/move-build.yml'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'contracts/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install Move CLI
+      run: |
+        curl -sSf https://raw.githubusercontent.com/move-language/move/main/install.sh | bash
+        echo "$HOME/.move" >> $GITHUB_PATH
+    
+    - name: Build Move Contracts
+      run: |
+        cd contracts
+        move build
+    
+    - name: Run Move Tests
+      run: |
+        cd contracts
+        move test
+    
+    - name: Check Formatting
+      run: |
+        cd contracts
+        move fmt --check
+    
+    - name: Upload Build Artifacts
+      if: success()
+      uses: actions/upload-artifact@v3
+      with:
+        name: move-build
+        path: contracts/build/

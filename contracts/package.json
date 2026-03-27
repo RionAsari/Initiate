@@ -1,0 +1,28 @@
+{
+  "name": "insightly-contracts",
+  "version": "0.1.0",
+  "description": "Smart contracts for Insightly prediction markets",
+  "type": "module",
+  "scripts": {
+    "build": "move build",
+    "test": "move test",
+    "test:watch": "move test --watch",
+    "prove": "move prove",
+    "fmt": "move fmt",
+    "lint": "move fmt --check",
+    "clean": "move clean",
+    "deploy:testnet": "move publish --network testnet"
+  },
+  "devDependencies": {
+    "move-cli": "^0.1.0"
+  },
+  "keywords": [
+    "insightly",
+    "prediction-markets",
+    "initia",
+    "move",
+    "smart-contracts"
+  ],
+  "author": "Insightly Team",
+  "license": "Apache-2.0"
+}

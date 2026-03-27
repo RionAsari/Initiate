@@ -1,0 +1,12 @@
+[package]
+name = "Insightly"
+version = "0.1.0"
+edition = "2024.beta"
+
+[dependencies]
+Initia = { git = "https://github.com/initia-labs/move", subdir = "move-stdlib" }
+MoveStdlib = { git = "https://github.com/aptos-labs/aptos-core", subdir = "aptos-move/move-stdlib" }
+
+[addresses]
+std = "0x1"
+insightly = "0x2"
